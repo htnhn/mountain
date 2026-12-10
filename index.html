@@ -47,7 +47,7 @@ button:disabled{opacity:.6}
   <div class="err" id="err"></div>
 </form>
 <script>
-const M={"salt": "OFXzc5dNFL+AjIq3wfK+BA==", "n": 600000, "files": [{"name": "0b96545b4a.bin", "iv": "kRf8gHDbcaTrUAxh", "size": 1006000, "core": true}, {"name": "79a56fdc3d.bin", "iv": "MhgIn5PZZAhN9o8h", "size": 8446297}, {"name": "fa0d696ee2.bin", "iv": "mqV59RYUOpSUf2bO", "size": 8450143}, {"name": "a5c4b73a4f.bin", "iv": "v6rpQZBBf9tNalcI", "size": 8440993}, {"name": "6e45f062d8.bin", "iv": "Gkkrfb/1hMZGDAT/", "size": 8450512}, {"name": "6ee25df406.bin", "iv": "hRS8Rbek/eGbnlmi", "size": 8442477}, {"name": "41ff256a20.bin", "iv": "qaGw4ir2kNFKnqBO", "size": 3614654}], "check": {"iv": "jyOGxrPVQ9Alx8+x", "c": "CCg3fEB1o6Rg/iCyUTxtTfJP"}},KEY='enc_key_mountain';
+const M={"salt": "OFXzc5dNFL+AjIq3wfK+BA==", "n": 600000, "files": [{"name": "5429f24cfb.bin", "iv": "OGYJsK69NxGoCpjB", "size": 1009577, "core": true}, {"name": "79a56fdc3d.bin", "iv": "MhgIn5PZZAhN9o8h", "size": 8446297}, {"name": "fa0d696ee2.bin", "iv": "mqV59RYUOpSUf2bO", "size": 8450143}, {"name": "a5c4b73a4f.bin", "iv": "v6rpQZBBf9tNalcI", "size": 8440993}, {"name": "6e45f062d8.bin", "iv": "Gkkrfb/1hMZGDAT/", "size": 8450512}, {"name": "6ee25df406.bin", "iv": "hRS8Rbek/eGbnlmi", "size": 8442477}, {"name": "41ff256a20.bin", "iv": "qaGw4ir2kNFKnqBO", "size": 3614654}], "check": {"iv": "Uw5aR3ohFYZ9nSfA", "c": "vR+i5wCC6oUAjgv7sQoBdgTZ"}},KEY='enc_key_mountain';
 const $=id=>document.getElementById(id);
 const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),e64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -66,6 +66,7 @@ async function run(key){
     const idx=JSON.parse(new TextDecoder().decode(p.subarray(4,4+hl)));const base=4+hl;
     for(const nm in idx){const [o,l]=idx[nm];map[nm]=URL.createObjectURL(new Blob([p.subarray(base+o,base+o+l)],{type:'image/png'}));}}
   html=html.replace(/data\/img\/([A-Za-z0-9_.-]+\.png)/g,(m,nm)=>map[nm]||m);
+  try{const keep=M.files.map(f=>f.name);caches.open('m-bin').then(c=>c.keys().then(ks=>ks.forEach(r=>{const n=r.url.split('/').pop();if(n.endsWith('.bin')&&!keep.includes(n))c.delete(r);})));}catch(e){}
   document.open();document.write(html);document.close();}
 async function derive(pw){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
