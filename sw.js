@@ -1,5 +1,5 @@
 // Encrypted files never change under the same name: cache first. Everything else: network first.
-const C = 'm-shell-47fb5088', B = 'm-bin';  // .bin cache survives updates; the unlock page prunes unused files
+const C = 'm-shell-d04a5aa0', B = 'm-bin';  // .bin cache survives updates; the unlock page prunes unused files
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== B).map(k => caches.delete(k)))));
